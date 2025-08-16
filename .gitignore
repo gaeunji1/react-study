@@ -1,0 +1,37 @@
+# 환경 변수
+.env
+.env.*
+
+# 로그
+*.log
+logs/
+
+# OS 파일
+.DS_Store
+Thumbs.db
+
+# IDE 설정 / 캐시
+.metadata/
+.settings/
+.project
+.classpath
+.idea/
+.vscode/
+
+# Eclipse 내부 히스토리
+**/.history/
+**/.plugins/
+
+# 빌드 / 의존성
+node_modules/
+dist/
+build/
+out/
+
+# 테스트 결과
+coverage/
+
+# 임시 파일
+*.tmp
+*.swp
+*.swo
