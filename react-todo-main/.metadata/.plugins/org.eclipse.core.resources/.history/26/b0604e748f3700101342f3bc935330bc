@@ -1,0 +1,31 @@
+package com.hello.socket.topic.handlers;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.hello.socket.topic.Message;
+
+@RestController
+public class TopicHandler {
+	
+	// 클라이언트에게 데이터를 전송하는 객체.(소켓을 이용해서)
+	@Autowired
+	private SimpMessagingTemplate messagingTemplate;
+	
+	
+	// 클라이언트가 Socket을 이용해서 메시지를 전달하면
+	// 서버는 해당 메시지를 수신 받는다.
+	@MessageMapping("/message") // /pub/message
+	public Message exchangeMessage(@RequestBody Message message) {
+		// React가 Message를 구분지을 수 있는 유일한 값을 할당.
+		message.setMessageId(System.currentTimeMillis());
+		
+		// 다른 연결된 클라이언트들에게 메시지를 송신한다.
+		// /sub/topic/{topicId}
+		messagingTemplate.convertAndSend("/sub/topic/" + message.getTopicId(), message);
+		return message;
+	}
+}

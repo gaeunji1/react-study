@@ -1,0 +1,5 @@
+package com.hello.socket.config;
+
+public class WebSocketConfig {
+
+}

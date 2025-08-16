@@ -1,0 +1,5 @@
+package com.hello.socket.topic;
+
+public class Message {
+
+}

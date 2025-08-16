@@ -1,0 +1,12 @@
+package com.hello.socket.topic;
+
+public class Message {
+	
+	private long messageId;
+	private int topicId;
+	
+	private String email;
+	private String name;
+	private String messagel
+
+}

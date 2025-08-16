@@ -1,0 +1,8 @@
+INDEX VERSION 1.4+C:\Users\82107\Downloads\react-todo-main\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+520562189.index
+215093713.index
+4237042927.index
+250145595.index
+2212144289.index
+660902063.index
+2672304459.index

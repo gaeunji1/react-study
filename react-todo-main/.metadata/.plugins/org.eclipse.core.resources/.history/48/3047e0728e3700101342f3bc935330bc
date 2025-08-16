@@ -1,0 +1,13 @@
+package com.hello.socket.topic.handlers;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class TopicHandler {
+	
+	// 클라이언트에게 데이터를 전송하는 객체.(소켓을 이용해서)
+	@Autowired
+	private SimpMessagingTemplate messagingTemplate;
+}

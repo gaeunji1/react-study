@@ -1,0 +1,25 @@
+package com.hello.socket.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
+import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
+import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
+
+/**
+ * Step 2. 
+ * WebSocket Endpoint 설정
+ */
+@Configuration
+@EnableWebSocketMessageBroker
+public class WebSocketConfig implements WebSocketMessageBrokerConfigurer{
+	/**
+	 * STOMP End Point
+	 * Simple Text Oriented Messaging Protocol
+	 * 간단한 텍스트 메시지 전송을 위한 프로토콜
+	 */
+	
+	@Override
+	public void registerStompEndpoints(StompEndpointRegistry registry) {
+		registry.addEndpoint("/ws").setAllowedOrigins("*");
+	}
+}
